@@ -93,7 +93,8 @@ secrets, or anything the user marks private/local-only.
   code block in the `mermaid` language (flowchart, sequence, state, class, ER, Gantt, pie,
   timeline and Mermaid's other built-in types; not ZenUML); the wiki draws it as an image. Give it
   an `accTitle:` line (and `accDescr:` if useful): that becomes the image's alt text for screen
-  readers. Inline SVG and other HTML are stripped from
+  readers. Skip it in mindmap, kanban, ishikawa, sankey, block, venn and timeline diagrams, where
+  Mermaid doesn't support it. Inline SVG and other HTML are stripped from
   Markdown pages, so don't use them for diagrams there. Keep labels short, and prefer top-to-bottom
   (`flowchart TD`) for long chains, because a wide diagram scrolls sideways. An invalid diagram
   shows its error on the page, so check the syntax. For a hand-drawn SVG diagram, publish a full
