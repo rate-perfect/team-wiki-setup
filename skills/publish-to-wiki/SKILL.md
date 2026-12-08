@@ -114,10 +114,14 @@ secrets, or anything the user marks private/local-only.
     open the page (signed in to the wiki, unless it is a `/p/` link), for example the Chrome
     extension; fetching the URL doesn't run the drawing, so it can't tell you. Each diagram's
     `figure[data-mermaid]` says `loading` until it is drawn, then `ready` or `error` (read them
-    with the extension's JavaScript tool); wait until none says `loading`. The diagram is an
-    image, so the page's text shows only its alt text: take a screenshot of each diagram, opening
-    any `<details>` around it, scrolling a wide or tall one, and zooming in where the text is
-    small. Otherwise ask the person to look.
+    with JavaScript in the page, for example the Chrome extension's JavaScript tool). First check
+    that the number of these figures matches the number of `mermaid` blocks you published, then
+    wait until none says `loading`, for up to about 30 seconds; one still `loading` after that
+    counts as not drawn. The diagram is an image, so the page's text shows only its alt text:
+    take a screenshot of each diagram, opening any `<details>` around it, scrolling a wide or tall
+    one, and zooming in where the text is small. A `ready` one can still turn to `error` if the
+    image fails to load, so read the values again after the screenshots. If you can't check, or
+    something isn't drawn, say so and ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
