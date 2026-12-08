@@ -124,12 +124,12 @@ secrets, or anything the user marks private/local-only.
     scrolling a wide or tall one, and zooming in where the text is small. A `ready` one can still
     turn to `error` if the image fails to load, so read the values again after the screenshots.
     If one shows `error` or isn't drawn, the count is short, or a diagram's labels are cut, fix
-    the source and republish it with the same `slug` (from the answer) and every other field
-    unchanged, as **Keeping the parent page current** says for a parent page (leave `parent`
-    out). For a `public` page, ask first: republishing gives it a new link and leaves the old one
-    up, still broken. Then, once the page shows the new version (the deploy takes about a minute,
-    as the answer's `note` says), check again, at most twice. If you can't check, or any of these
-    remain after that, say which diagram and what is wrong, and ask the person to look.
+    the source and republish it once, with the same `slug` (from the answer) and every other
+    field unchanged, as **Keeping the parent page current** says for a parent page (leave
+    `parent` out). For a `public` page, ask first: republishing gives it a new link and leaves
+    the old one up, still broken. Then tell the person which diagram was wrong and what you
+    changed, and ask them to look once the deploy finishes (about a minute, as the answer's
+    `note` says). If you can't check at all, say so and ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
@@ -312,7 +312,8 @@ jq -n \
 new section page, also add `+ {placeholder:true}` to the object.
 
 ## After publishing
-The API returns `{ "ok": true, "url": "/wiki/<slug>" | "/p/<id>", ... }`.
+The API returns `{ "ok": true, "url": "/wiki/<slug>" | "/p/<id>", "note": "…", ... }`; the
+`note` says the page is live once the deploy finishes (about a minute).
 Give the user the full URL: `https://wiki.perfecti.io` + that path. The response
 includes `parent` when the page is filed; say which topic it went under, and
 then do the parent check above. If the page has diagrams, check them as described under
