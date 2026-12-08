@@ -119,12 +119,15 @@ secrets, or anything the user marks private/local-only.
     fences that aren't inside another code block); a short count usually means a fence the page
     didn't read, e.g. inside `<details>` without the blank lines, or a language other than
     lower-case `mermaid`. Then wait until none says `loading`, for up to about 30 seconds; one
-    still `loading` after that counts as not drawn. The diagram is an image, so the page's text shows only its alt text:
-    take a screenshot of each diagram, opening any `<details>` around it, scrolling a wide or tall
-    one, and zooming in where the text is small. A `ready` one can still turn to `error` if the
-    image fails to load, so read the values again after the screenshots. If one shows `error`, the
-    count is short, or its labels are cut, fix the source and publish again, then check again. If
-    you can't check, or one still isn't drawn, say so and ask the person to look.
+    still `loading` after that counts as not drawn. The diagram is an image, so the page's text
+    shows only its alt text: take a screenshot of each diagram, opening any `<details>` around it,
+    scrolling a wide or tall one, and zooming in where the text is small. A `ready` one can still
+    turn to `error` if the image fails to load, so read the values again after the screenshots.
+    If one shows `error`, the count is short, or a diagram's labels are cut, fix the source and
+    republish it with the same `slug` (from the answer) and every other field unchanged, as for
+    a parent page below (leave `parent` out); for a `public` page, ask first, because
+    republishing gives it a new link. Then check again, at most twice. If you can't check, or any
+    of these remain after that, say which diagram and what is wrong, and ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
