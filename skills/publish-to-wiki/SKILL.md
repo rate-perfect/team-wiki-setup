@@ -88,6 +88,48 @@ secrets, or anything the user marks private/local-only.
 - **format** — `markdown` for written content, or `html` when the artifact is a
   complete `<!doctype html>` document (renders as-is in a sandboxed frame).
 - **Make it easy to consume.** Lead with the conclusion or plan, and put supporting detail below it. Markdown pages support tables and **collapsible sections** (`<details><summary>Title</summary>` … `</details>`, with a blank line after `</summary>` and before `</details>`), which suit long technical detail.
+- **Diagrams.** When a picture explains something better than prose (a lifecycle, a flow
+  between systems, a timeline, who calls whom), add one. On a Markdown page, write it as a fenced
+  code block in the `mermaid` language (flowchart, sequence, state, class, ER, Gantt, pie,
+  timeline and Mermaid's other built-in types; not ZenUML); the wiki draws it as an image.
+  - **Alt text:** in flowchart, sequence, class, state, ER, Gantt, pie, journey, gitGraph,
+    quadrant, xychart, requirement, packet, architecture, radar and treemap diagrams, add an
+    `accTitle:` line (and `accDescr:` if useful) right after the type line, e.g. after
+    `flowchart TD`; it becomes the image's alt text for screen readers. Leave both lines out of
+    every other type: in some they break the diagram or show as text.
+  - **What doesn't work:** images from the web in labels and Font Awesome `fa:` icons don't show,
+    so use text labels. Inline SVG is removed from Markdown pages, and its text (CSS included) is
+    left behind as stray page text; other HTML on GitHub's allow-list, such as `<details>`, is
+    kept (attributes such as `style` are removed). So use Mermaid, not SVG, for a diagram there;
+    for a hand-drawn SVG diagram, publish a full `html` page instead.
+  - **Keep it readable:** short labels, and top-to-bottom (`flowchart TD`) for long chains, because
+    a wide diagram scrolls sideways.
+  - **Check it drew.** An invalid diagram shows its error and source on the page instead. Put the
+    diagram type on the first line (after any `---` front matter). How to write brackets, quotes,
+    colons or `#` in labels differs by diagram type, so follow Mermaid's documentation for the
+    type you use. In a flowchart, a node or edge label containing `()[]{}` goes in double quotes:
+    `A["save()"]`, `-->|"call()"|`. After publishing, check that every diagram is drawn and that
+    its labels read as you wrote them: some mistakes, such as `#` in a sequence message or `:` in
+    a timeline event, draw without an error but cut or split the text. Look in a browser that can
+    open the page (signed in to the wiki, unless it is a `/p/` link), for example the Chrome
+    extension; fetching the URL doesn't run the drawing, so it can't tell you. Each diagram's
+    `figure[data-mermaid]` says `loading` until it is drawn, then `ready` or `error` (read them
+    with JavaScript in the page, for example the Chrome extension's JavaScript tool). First check
+    that the number of these figures matches the number of diagrams you meant to draw (`mermaid`
+    fences that aren't inside another code block); a short count usually means a fence the page
+    didn't read, e.g. inside `<details>` without the blank lines, or a language other than
+    lower-case `mermaid`. Then wait until none says `loading`, for up to about 30 seconds; one
+    still `loading` after that counts as not drawn. The diagram is an image, so the page's text
+    shows only its alt text: take a screenshot of each diagram, opening any `<details>` around it,
+    scrolling a wide or tall one, and zooming in where the text is small. A `ready` one can still
+    turn to `error` if the image fails to load, so read the values again after the screenshots.
+    If one shows `error` or isn't drawn, the count is short, or a diagram's labels are cut, fix
+    the source and republish it once, with the same `slug` (from the answer) and every other
+    field unchanged, as **Keeping the parent page current** says for a parent page (leave
+    `parent` out). For a `public` page, ask first: republishing gives it a new link and leaves
+    the old one up, still broken. Then tell the person which diagram was wrong and what you
+    changed, and ask them to look once the deploy finishes (about a minute, as the answer's
+    `note` says). If you can't check at all, say so and ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
@@ -270,10 +312,12 @@ jq -n \
 new section page, also add `+ {placeholder:true}` to the object.
 
 ## After publishing
-The API returns `{ "ok": true, "url": "/wiki/<slug>" | "/p/<id>", ... }`.
+The API returns `{ "ok": true, "url": "/wiki/<slug>" | "/p/<id>", "note": "…", ... }`; the
+`note` says the page is live once the deploy finishes (about a minute).
 Give the user the full URL: `https://wiki.perfecti.io` + that path. The response
 includes `parent` when the page is filed; say which topic it went under, and
-then do the parent check above. A `private`
+then do the parent check above. If the page has diagrams, check them as described under
+**Diagrams** above. A `private`
 page's URL works only for its owner while signed in. If it returns `ok:false`,
 report the error:
 
