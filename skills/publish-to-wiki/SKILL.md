@@ -91,14 +91,20 @@ secrets, or anything the user marks private/local-only.
 - **Diagrams.** When a picture explains something better than prose (a lifecycle, a flow
   between systems, a timeline, who calls whom), add one. On a Markdown page, write it as a fenced
   code block in the `mermaid` language (flowchart, sequence, state, class, ER, Gantt, pie,
-  timeline and Mermaid's other built-in types; not ZenUML); the wiki draws it as an image. Give it
-  an `accTitle:` line (and `accDescr:` if useful): that becomes the image's alt text for screen
-  readers. Skip it in mindmap, kanban, ishikawa, sankey, block, venn, timeline and C4 diagrams, where
-  Mermaid doesn't support it. Inline SVG and other HTML are stripped from
-  Markdown pages, so don't use them for diagrams there. Keep labels short, and prefer top-to-bottom
-  (`flowchart TD`) for long chains, because a wide diagram scrolls sideways. An invalid diagram
-  shows its error on the page, so check the syntax. For a hand-drawn SVG diagram, publish a full
-  `html` page instead.
+  timeline and Mermaid's other built-in types; not ZenUML); the wiki draws it as an image.
+  - **Alt text:** in flowchart, sequence, class, state, ER, Gantt, pie, journey, gitGraph,
+    quadrant, xychart, requirement, packet, architecture, radar and treemap diagrams, add an
+    `accTitle:` line (and `accDescr:` if useful) right after the type line, e.g. after
+    `flowchart TD`; it becomes the image's alt text for screen readers. Leave both lines out of
+    every other type: in some they break the diagram or show as text.
+  - **What doesn't work:** images from the web in labels and Font Awesome `fa:` icons don't show,
+    so use text labels. Inline SVG is stripped from Markdown pages (other HTML, such as
+    `<details>`, is sanitized but kept), so use Mermaid, not SVG, for a diagram there; for a
+    hand-drawn SVG diagram, publish a full `html` page instead.
+  - **Keep it readable:** short labels, and top-to-bottom (`flowchart TD`) for long chains, because
+    a wide diagram scrolls sideways. An invalid diagram shows its error and source on the page, so
+    check that the first line is the diagram type and that labels containing `()[]{}:` are in
+    double quotes.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
