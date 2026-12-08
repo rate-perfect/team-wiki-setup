@@ -99,17 +99,20 @@ secrets, or anything the user marks private/local-only.
     every other type: in some they break the diagram or show as text.
   - **What doesn't work:** images from the web in labels and Font Awesome `fa:` icons don't show,
     so use text labels. Inline SVG is removed from Markdown pages, and its text (CSS included) is
-    left behind as stray page text; other HTML, such as `<details>`, is sanitized but kept. So use
+    left behind as stray page text; other allowed HTML, such as `<details>`, is kept. So use
     Mermaid, not SVG, for a diagram there; for a hand-drawn SVG diagram, publish a full `html` page
     instead.
   - **Keep it readable:** short labels, and top-to-bottom (`flowchart TD`) for long chains, because
     a wide diagram scrolls sideways.
-  - **Check it drew.** An invalid diagram shows its error and source on the page instead. The first
-    line (after any `---` front matter) must be the diagram type. How to write brackets, quotes,
+  - **Check it drew.** An invalid diagram shows its error and source on the page instead. Put the
+    diagram type on the first line (after any `---` front matter). How to write brackets, quotes,
     colons or `#` in labels differs by diagram type, so follow Mermaid's documentation for the
-    type you use (in a flowchart, a label containing `()[]{}` goes in double quotes:
-    `A["save()"]`). After publishing, check that every diagram is drawn: open the page if you can, otherwise ask
-    the person to look.
+    type you use. In a flowchart, a node or edge label containing `()[]{}` goes in double quotes:
+    `A["save()"]`, `-->|"call()"|`. After publishing, check that every diagram is drawn and that
+    its labels read as you wrote them: some mistakes, such as `#` in a sequence message or `:` in
+    a timeline event, draw without an error but cut or split the text. Look in a browser signed in
+    to the wiki (for example, the Chrome extension); fetching the URL doesn't run the drawing, so
+    it can't tell you. Otherwise ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
@@ -295,7 +298,8 @@ new section page, also add `+ {placeholder:true}` to the object.
 The API returns `{ "ok": true, "url": "/wiki/<slug>" | "/p/<id>", ... }`.
 Give the user the full URL: `https://wiki.perfecti.io` + that path. The response
 includes `parent` when the page is filed; say which topic it went under, and
-then do the parent check above. A `private`
+then do the parent check above. If the page has diagrams, check them as described under
+**Diagrams** above. A `private`
 page's URL works only for its owner while signed in. If it returns `ok:false`,
 report the error:
 
