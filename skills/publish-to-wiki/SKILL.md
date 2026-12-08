@@ -123,11 +123,13 @@ secrets, or anything the user marks private/local-only.
     shows only its alt text: take a screenshot of each diagram, opening any `<details>` around it,
     scrolling a wide or tall one, and zooming in where the text is small. A `ready` one can still
     turn to `error` if the image fails to load, so read the values again after the screenshots.
-    If one shows `error`, the count is short, or a diagram's labels are cut, fix the source and
-    republish it with the same `slug` (from the answer) and every other field unchanged, as for
-    a parent page below (leave `parent` out); for a `public` page, ask first, because
-    republishing gives it a new link. Then check again, at most twice. If you can't check, or any
-    of these remain after that, say which diagram and what is wrong, and ask the person to look.
+    If one shows `error` or isn't drawn, the count is short, or a diagram's labels are cut, fix
+    the source and republish it with the same `slug` (from the answer) and every other field
+    unchanged, as **Keeping the parent page current** says for a parent page (leave `parent`
+    out). For a `public` page, ask first: republishing gives it a new link and leaves the old one
+    up, still broken. Then, once the page shows the new version (the deploy takes about a minute,
+    as the answer's `note` says), check again, at most twice. If you can't check, or any of these
+    remain after that, say which diagram and what is wrong, and ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
