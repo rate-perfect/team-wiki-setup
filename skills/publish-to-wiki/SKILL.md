@@ -88,6 +88,14 @@ secrets, or anything the user marks private/local-only.
 - **format** — `markdown` for written content, or `html` when the artifact is a
   complete `<!doctype html>` document (renders as-is in a sandboxed frame).
 - **Make it easy to consume.** Lead with the conclusion or plan, and put supporting detail below it. Markdown pages support tables and **collapsible sections** (`<details><summary>Title</summary>` … `</details>`, with a blank line after `</summary>` and before `</details>`), which suit long technical detail.
+- **Diagrams.** When a picture explains something better than prose (a lifecycle, a flow
+  between systems, a timeline, who calls whom), add one. On a Markdown page, write it as a fenced
+  code block in the `mermaid` language (flowchart, sequence diagram, state diagram, timeline,
+  and the rest of Mermaid's types); the wiki draws it. Inline SVG and other HTML are stripped from
+  Markdown pages, so don't use them for diagrams there. Keep labels short, and prefer top-to-bottom
+  (`flowchart TD`) for long chains, because a wide diagram scrolls sideways. An invalid diagram
+  shows its error on the page, so check the syntax. For a hand-drawn SVG diagram, publish a full
+  `html` page instead.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
