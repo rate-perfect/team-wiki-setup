@@ -99,7 +99,8 @@ secrets, or anything the user marks private/local-only.
     every other type: in some they break the diagram or show as text.
   - **What doesn't work:** images from the web in labels and Font Awesome `fa:` icons don't show,
     so use text labels. Inline SVG is removed from Markdown pages, and its text (CSS included) is
-    left behind as stray page text; other allowed HTML, such as `<details>`, is kept. So use
+    left behind as stray page text; other HTML on GitHub's allow-list, such as `<details>`, is kept
+    (attributes such as `style` are removed). So use
     Mermaid, not SVG, for a diagram there; for a hand-drawn SVG diagram, publish a full `html` page
     instead.
   - **Keep it readable:** short labels, and top-to-bottom (`flowchart TD`) for long chains, because
@@ -110,9 +111,12 @@ secrets, or anything the user marks private/local-only.
     type you use. In a flowchart, a node or edge label containing `()[]{}` goes in double quotes:
     `A["save()"]`, `-->|"call()"|`. After publishing, check that every diagram is drawn and that
     its labels read as you wrote them: some mistakes, such as `#` in a sequence message or `:` in
-    a timeline event, draw without an error but cut or split the text. Look in a browser signed in
-    to the wiki (for example, the Chrome extension); fetching the URL doesn't run the drawing, so
-    it can't tell you. Otherwise ask the person to look.
+    a timeline event, draw without an error but cut or split the text. Look in a browser that can
+    open the page (signed in to the wiki, unless it is a `/p/` link), for example the Chrome
+    extension; fetching the URL doesn't run the drawing, so it can't tell you. The diagram is an
+    image, so the page's text shows only its alt text: take a screenshot of each diagram, opening
+    any `<details>` around it and scrolling a wide one sideways (each diagram's
+    `figure[data-mermaid]` says `ready` or `error`). Otherwise ask the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
