@@ -98,15 +98,18 @@ secrets, or anything the user marks private/local-only.
     `flowchart TD`; it becomes the image's alt text for screen readers. Leave both lines out of
     every other type: in some they break the diagram or show as text.
   - **What doesn't work:** images from the web in labels and Font Awesome `fa:` icons don't show,
-    so use text labels. Inline SVG is removed from Markdown pages, leaving only its text (other
-    HTML, such as `<details>`, is sanitized but kept), so use Mermaid, not SVG, for a diagram there; for a
-    hand-drawn SVG diagram, publish a full `html` page instead.
+    so use text labels. Inline SVG is removed from Markdown pages, and its text (CSS included) is
+    left behind as stray page text; other HTML, such as `<details>`, is sanitized but kept. So use
+    Mermaid, not SVG, for a diagram there; for a hand-drawn SVG diagram, publish a full `html` page
+    instead.
   - **Keep it readable:** short labels, and top-to-bottom (`flowchart TD`) for long chains, because
-    a wide diagram scrolls sideways. An invalid diagram shows its error and source on the page, so
-    check that the first line (after any `---` front matter) is the diagram type. In a flowchart,
-    put a label containing `()[]{}` in double quotes (`A["save()"]`, `-->|"call()"|`). Don't add
-    quotes in sequence, class, state, journey or timeline text, where they show, and keep `:` out
-    of Gantt task names.
+    a wide diagram scrolls sideways.
+  - **Check it drew.** An invalid diagram shows its error and source on the page instead. The first
+    line (after any `---` front matter) must be the diagram type. How to write brackets, quotes,
+    colons or `#` in labels differs by diagram type, so follow Mermaid's documentation for the
+    type you use (in a flowchart, a label containing `()[]{}` goes in double quotes:
+    `A["save()"]`). After publishing, check that every diagram is drawn: open the page if you can, otherwise ask
+    the person to look.
 - **summary** — one line shown in the dashboard list.
 - **tags** — optional list.
 - **author** *(required)* — who the page is from: the name (or email) of the
